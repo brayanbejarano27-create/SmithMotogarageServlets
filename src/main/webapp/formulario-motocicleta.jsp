@@ -7,7 +7,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Registrar motocicleta | Smith Motogarage</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/estilos.css">
 
     <style>
         * {
@@ -15,9 +24,9 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
             background: #1B1B1B;
             color: white;
+            font-family: Arial, sans-serif;
             margin: 0;
             padding: 30px;
         }
@@ -40,22 +49,8 @@
             color: #ccc;
         }
 
-        label {
+        form button[type="submit"] {
             display: block;
-            margin-top: 18px;
-            margin-bottom: 7px;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #555;
-            border-radius: 6px;
-            background: #fff;
-            font-size: 15px;
-        }
-
-        button {
             width: 100%;
             margin-top: 25px;
             padding: 14px;
@@ -67,12 +62,12 @@
             cursor: pointer;
         }
 
-        button:hover {
+        form button[type="submit"]:hover {
             background: #ffad32;
         }
     </style>
 </head>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 <body>
 
 <div class="contenedor">
@@ -99,35 +94,39 @@
                value="<%= moto.get("id_motocicleta") %>">
     <% } %>
 
-    <label>Placa</label>
-    <input type="text" name="placa"
-           value="<%= editando ? moto.get("placa") : "" %>"
-           placeholder="Ejemplo: ABC123"
-           maxlength="10" required>
+    <label class="form-label">Placa</label>
+<input type="text" class="form-control" name="placa"
+       value="<%= editando ? moto.get("placa") : "" %>"
+       placeholder="Ejemplo: ABC123"
+       maxlength="10" required>
 
-    <label>Marca</label>
-    <input type="text" name="marca"
-           value="<%= editando ? moto.get("marca") : "" %>"
-           placeholder="Ejemplo: Yamaha" required>
+    <label class="form-label">marca</label>
+<input type="text" class="form-control" name="marca"
+       value="<%= editando ? moto.get("marca") : "" %>"
+       placeholder="Ejemplo: yamaha"
+       maxlength="10" required>
 
-    <label>Modelo</label>
-    <input type="text" name="modelo"
-           value="<%= editando ? moto.get("modelo") : "" %>"
-           placeholder="Ejemplo: MT-03" required>
+    <label class="form-label">modelo</label>
+<input type="text" class="form-control" name="modelo"
+       value="<%= editando ? moto.get("modelo") : "" %>"
+       placeholder="Ejemplo: 2027"
+       maxlength="10" required>
 
-    <label>Cilindraje</label>
-    <input type="number" name="cilindraje"
-           value="<%= editando && moto.get("cilindraje") != null ? moto.get("cilindraje") : "" %>"
-           min="1" placeholder="Ejemplo: 300">
+    <label class="form-label">cilindraje</label>
+<input type="text" class="form-control" name="cilindraje"
+       value="<%= editando ? moto.get("cilindraje") : "" %>"
+       placeholder="Ejemplo: 300cc"
+       maxlength="10" required>
 
-    <label>Año</label>
-    <input type="number" name="anio"
-           value="<%= editando && moto.get("anio") != null ? moto.get("anio") : "" %>"
-           min="1900" max="2100" placeholder="Ejemplo: 2025">
+    <label class="form-label">año</label>
+<input type="text" class="form-control" name="año"
+       value="<%= editando ? moto.get("año") : "" %>"
+       placeholder="Ejemplo: 2023"
+       maxlength="10" required>
 
-    <label>Propietario</label>
+    <label class="form-label">Propietario</label>
 
-    <select name="id_cliente" required>
+    <select class="form-select" name="id_cliente" required>
         <option value="">Seleccione un cliente</option>
 
         <%
@@ -162,6 +161,7 @@
 </form>
 
 </div>
-
+<script src="${pageContext.request.contextPath}/js/script.js"></script>
 </body>
 </html>
+
